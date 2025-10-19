@@ -1,0 +1,192 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: orange;
+    padding: 1em 2em;
+    color: white;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.store-name {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.login-btn {
+    background-color: white;
+    color: orange;
+    border: none;
+    padding: 0.5em 1em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.header-nav {
+    display: flex;
+    justify-content: center;
+    margin-top: 1em;
+}
+
+.header-nav button {
+    margin: 0 1em;
+    padding: 0.5em 1em;
+    background-color: white;
+    color: orange;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.header-nav button:hover,
+.login-btn:hover {
+    background-color: #ffe0b3;
+}
+
+main {
+    padding: 2em;
+    text-align: center;
+}
+
+.tagline {
+    color: #555;
+    margin-bottom: 2em;
+}
+
+.featured-records {
+    display: flex;
+    justify-content: center;
+    gap: 2em;
+    flex-wrap: wrap;
+}
+
+.record-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 1em;
+    width: 200px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 2em;
+    margin-bottom: 2em;
+}
+
+.filters label {
+    margin-right: 0.5em;
+    font-weight: bold;
+}
+
+.filters select {
+    padding: 0.5em;
+    font-size: 1em;
+}
+
+.album-list ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2em;
+}
+
+.album-list li {
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 1em;
+    width: 200px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+.image-fallback {
+    display: none;
+    width: 150px;
+    height: 150px;
+    background-color: black;
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    line-height: 150px;
+    margin-bottom: 10px;
+}
+
+.home-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #333;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.home-button:hover {
+    background-color: #555;
+}
+
+.featured {
+    margin-top: 40px;
+}
+
+.featured h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.album-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+.album-list li {
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.staff-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin-top: 2em;
+}
+
+.staff-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.staff-card {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 1.5em;
+    border-radius: 10px;
+    width: 250px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}

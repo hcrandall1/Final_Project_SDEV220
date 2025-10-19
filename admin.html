@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            background-color: orange;
+            font-family: Arial, sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: orange;
+            padding: 1em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-left: 1em;
+        }
+
+        .home-btn {
+            background-color: white;
+            color: orange;
+            border: none;
+            padding: 0.5em 1em;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 1em;
+        }
+
+        .home-btn:hover {
+            background-color: #ffe0b3;
+        }
+
+        .admin-box {
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .admin-box h2 {
+            margin-bottom: 1em;
+        }
+
+        .admin-box button {
+            display: block;
+            margin: 1em auto;
+            padding: 0.7em 2em;
+            background-color: white;
+            color: orange;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .admin-box button:hover {
+            background-color: #ffe0b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title">Admin Dashboard</div>
+        <button class="home-btn" onclick="window.location.href='/'">Return to Home</button>
+    </header>
+
+    <div class="admin-box">
+        <h2>Welcome to the Admin Dashboard</h2>
+        <button onclick="window.location.href='/employee-sheet'">View Employee Spreadsheet</button>
+        <button onclick="window.location.href='/reservation-log'">View Reservation Log</button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Inventory</h1>
+    </header>
+    <header>
+    <a href="/" class="home-button">Home</a>
+</header>
+
+<main>
+    <form method="GET" action="/inventory">
+        <label for="genre">Filter by Genre:</label>
+        <select name="genre" id="genre">
+            <option value="">All</option>
+            <option value="Pop">Pop</option>
+            <option value="Rock">Rock</option>
+            <option value="Metal">Metal</option>
+            <option value="Country">Country</option>
+            <option value="Blues">Blues</option>
+            <option value="Alt Rock">Alt Rock</option>
+            <option value="Electric">Electric</option>
+            <option value="Hip-Hop">Hip-Hop</option>
+        </select>
+
+        <label for="price">Filter by Price:</label>
+        <select name="price" id="price">
+            <option value="">All</option>
+            <option value="under5">Under $5</option>
+            <option value="6to10">$6–10</option>
+            <option value="11to15">$11–15</option>
+            <option value="16to20">$16–20</option>
+            <option value="20up">$20 and up</option>
+        </select>
+
+        <button type="submit">Apply Filters</button>
+    </form>
+
+    <section class="album-list">
+    <ul>
+        {% for album in albums %}
+            <li>
+                <img src="{{ album.cover_url }}" alt="{{ album.title }} cover" width="150"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="image-fallback">Image didn’t load properly</div>
+                <strong>{{ album.title }}</strong> by {{ album.artist }} — {{ album.genre }} — {{ album.price }}
+                <form action="/reserve" method="POST">
+                    <input type="hidden" name="album_title" value="{{ album.title }}">
+                    <button type="submit">Set Aside</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+</main>
+</body>
+</html>

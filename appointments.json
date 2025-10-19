@@ -1,0 +1,16 @@
+[
+    {
+        "first_name": "Marcus",
+        "last_name": "Lee",
+        "phone_number": "555-5678",
+        "employee": "Jordan",
+        "day": "Wednesday"
+    },
+    {
+        "first_name": "Skylar",
+        "last_name": "Thompson",
+        "phone_number": "555-6789",
+        "employee": "Alex",
+        "day": "Friday"
+    }
+]

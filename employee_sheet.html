@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Spreadsheet</title>
+    <style>
+        body {
+            background-color: orange;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding: 2em;
+        }
+
+        table {
+            margin: auto;
+            background-color: white;
+            color: black;
+            border-collapse: collapse;
+            width: 80%;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 1em;
+        }
+
+        th {
+            background-color: #ffe0b3;
+        }
+    </style>
+</head>
+<body>
+    <h2>Employee Spreadsheet</h2>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Title</th>
+            <th>Days Available for Lessons</th>
+            <th>Pay</th>
+            <th>Contact Info</th>
+        </tr>
+        {% for member in staff %}
+        <tr>
+            <td>{{ member.name }}</td>
+            <td>{{ member.title }}</td>
+            <td>{{ member.available_days | join(', ') }}</td>
+            <td>{{ member.pay }}</td>
+            <td>{{ member.contact }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

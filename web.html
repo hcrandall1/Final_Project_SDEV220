@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vinyl Vault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1 class="store-name">Vinyl Vault</h1>
+            <button onclick="window.location.href='/staff-login'">Staff Login</button>
+        </div>
+        <nav class="header-nav">
+    <button onclick="window.location.href='/inventory'">Inventory</button>
+    <button onclick="window.location.href='/staff'">Staff</button>
+</nav>
+    </header>
+
+    <main>
+        <section class="featured-records">
+                <div class="record-card">
+                </div>
+        </section>
+        <section class="featured">
+    <h2>Featured Albums</h2>
+    <ul class="album-list">
+        {% for album in featured_albums %}
+            <li>
+                <img src="{{ album.cover_url }}" alt="{{ album.title }} cover" width="150"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="image-fallback">Image didn’t load properly</div>
+                <strong>{{ album.title }}</strong> by {{ album.artist }} — {{ album.genre }} — {{ album.price }}
+                <form action="/reserve" method="POST">
+                    <input type="hidden" name="album_title" value="{{ album.title }}">
+                    <button type="submit">Set Aside</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+    </main>
+</body>
+</html>

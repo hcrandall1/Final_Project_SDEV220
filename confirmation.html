@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reservation Confirmed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            background-color: orange;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .confirmation-box {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 2em;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .confirmation-box h2 {
+            margin-bottom: 1em;
+        }
+
+        .confirmation-box a {
+            display: inline-block;
+            margin-top: 1em;
+            padding: 0.5em 1em;
+            background-color: white;
+            color: orange;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .confirmation-box a:hover {
+            background-color: #ffe0b3;
+        }
+    </style>
+</head>
+<body>
+<div class="confirmation-box">
+    {% if album_title %}
+        <h2>Reservation confirmed for {{ first_name }} {{ last_name }}</h2>
+        <p>"{{ album_title }}" will be set aside for pickup.</p>
+    {% elif employee and day %}
+        <h2>Appointment confirmed with {{ employee }}</h2>
+        <p>You’re scheduled for {{ day }}.</p>
+    {% else %}
+        <h2>Confirmation</h2>
+        <p>Details not found.</p>
+    {% endif %}
+    <a href="/">Return to Home</a>
+</div>
+</body>
+</html>

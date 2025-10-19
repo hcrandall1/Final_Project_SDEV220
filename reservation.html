@@ -1,0 +1,68 @@
+<<!DOCTYPE html>
+<html>
+<head>
+    <title>Reservation Log</title>
+    <style>
+        body {
+            background-color: orange;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding: 2em;
+        }
+
+        table {
+            margin: auto;
+            background-color: white;
+            color: black;
+            border-collapse: collapse;
+            width: 90%;
+            margin-bottom: 3em;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 1em;
+        }
+
+        th {
+            background-color: #ffe0b3;
+        }
+    </style>
+</head>
+<body>
+    <h2>Album Reservations</h2>
+    <table>
+        <tr>
+            <th>Customer</th>
+            <th>Album Title</th>
+            <th>Phone</th>
+        </tr>
+        {% for r in reservations %}
+        <tr>
+            <td>{{ r.first_name }} {{ r.last_name }}</td>
+            <td>{{ r.album_title }}</td>
+            <td>{{ r.phone_number }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Lesson Appointments</h2>
+    <table>
+        <tr>
+            <th>Customer</th>
+            <th>Employee</th>
+            <th>Day</th>
+            <th>Phone</th>
+        </tr>
+        {% for a in appointments %}
+        <tr>
+            <td>{{ a.first_name }} {{ a.last_name }}</td>
+            <td>{{ a.employee }}</td>
+            <td>{{ a.day }}</td>
+            <td>{{ a.phone_number }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Schedule Appointment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body {
+            background-color: orange;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .schedule-box {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 2em;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        input, select, button {
+            margin-top: 1em;
+            padding: 0.5em;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: white;
+            color: orange;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ffe0b3;
+        }
+
+        .available-employee {
+            margin-top: 1em;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="schedule-box">
+        <h2>Schedule an Appointment</h2>
+        <form method="POST" action="/confirm">
+            <input type="text" name="first_name" placeholder="First Name" required><br>
+            <input type="text" name="last_name" placeholder="Last Name" required><br>
+            <input type="text" name="phone_number" placeholder="Phone Number" required><br>
+
+            <label for="day">Choose a day:</label><br>
+<select name="day" id="day" onchange="showEmployee(this.value)" required>
+    <option value="">-- Select a day --</option>
+    {% for day in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] %}
+        <option value="{{ day }}">{{ day }}</option>
+    {% endfor %}
+</select>
+
+            <div class="available-employee" id="employeeDisplay"></div>
+
+            <input type="hidden" name="employee" id="employeeInput">
+            <button type="submit" id="submitBtn" disabled>Confirm Appointment</button>
+        </form>
+    </div>
+
+    <script>
+    const schedule = {
+        "Monday": "Alex",
+        "Tuesday": "Jordan",
+        "Wednesday": "Jordan",
+        "Thursday": "Jordan",
+        "Friday": "Alex"
+    };
+
+    function showEmployee(day) {
+        const employee = schedule[day];
+        const display = document.getElementById("employeeDisplay");
+        const input = document.getElementById("employeeInput");
+        const submitBtn = document.getElementById("submitBtn");
+
+        if (employee) {
+            display.textContent = employee + " is available on " + day + ".";
+            input.value = employee;
+            submitBtn.disabled = false;
+        } else {
+            display.textContent = "No staff available on " + day + ".";
+            input.value = "";
+            submitBtn.disabled = true;
+        }
+    }
+</script>
+</body>
+</html>
